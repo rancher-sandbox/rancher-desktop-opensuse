@@ -90,6 +90,7 @@
     <package name="dracut" />
     <package name="grub2" />
     <package name="kernel-default-base" />
+    <package name="sshfs" /> <!-- for Lima's reverse-sshfs mounts -->
     <package name="systemd-networkd" />
     <package name="systemd-resolved" />
     <package name="grub2-x86_64-efi" arch="x86_64" />
