@@ -45,14 +45,6 @@
     <!-- Require openresty -->
     <source path="https://rancher-sandbox.github.io/openresty-packaging/" />
   </repository>
-  <repository type="rpm-md" imageinclude="false" priority="150" alias="kubic">
-    <!-- For cni-plugin-flannel -->
-    <source path="obs://devel:kubic/16.0" />
-  </repository>
-  <repository type="rpm-md" imageinclude="false" priority="50" alias="containers">
-    <!-- For containerd and tini-static, high priority to override the primary repo -->
-    <source path="obs://Virtualization:containers/16.0"></source>
-  </repository>
   <packages type="bootstrap">
     <package name="coreutils" />
     <package name="zypper" />
@@ -64,14 +56,20 @@
     <package name="busybox" />
     <package name="busybox-static" />
     <package name="logrotate" />
-    <package name="tini-static" />
-    <package name="docker" />
-    <package name="docker-buildx" />
-    <package name="cni-plugins" />
     <package name="curl" />
     <package name="git-core" /> <!-- so docker-compose can use a git URL -->
-    <package name="containerd-ctr" /> <!-- needed to copy files to the host -->
+    <!-- The docker rpm used to pull these in. Rancher Desktop supplies the
+         container engines, so list what the image needs of them. rd-init
+         runs useradd from shadow. -->
+    <package name="apparmor-parser" />
+    <package name="iproute2" />
+    <package name="iptables" />
     <package name="iptables-backend-nft" />
+    <package name="procps" />
+    <package name="shadow" />
+    <package name="tar" />
+    <package name="udev" />
+    <package name="xz" />
     <package name="openssh-server" />
     <package name="sudo" />
     <package name="system-user-nobody" />
@@ -86,7 +84,6 @@
     <package name="systemd &gt;= 255.7" />
   </packages>
   <packages type="image" profiles="raw">
-    <package name="cni-plugin-flannel" />
     <package name="dracut" />
     <package name="grub2" />
     <package name="kernel-default-base" />
@@ -94,11 +91,6 @@
     <package name="systemd-networkd" />
     <package name="systemd-resolved" />
     <package name="grub2-x86_64-efi" arch="x86_64" />
-  </packages>
-  <packages type="delete" profiles="raw">
-    <!-- Pulled in by cni-plugin-flannel but we use k3s's embedded flannel
-         daemon, so the standalone flanneld binary is dead weight. -->
-    <package name="flannel" />
   </packages>
   <users>
     <user pwdformat="plain" password="suse" home="/root" name="root" groups="root" />
