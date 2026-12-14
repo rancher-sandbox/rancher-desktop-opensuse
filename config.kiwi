@@ -78,6 +78,7 @@
     <package name="timezone" />
     <package name="glibc-locale-base" />
     <package name="rsync" /> <!-- required by Lima (for shell sync) -->
+    <package name="btrfsprogs" /> <!-- Lima formats a btrfs data disk with mkfs.btrfs -->
   </packages>
   <packages type="image" profiles="wsl">
     <package name="hostname" /> <!-- needed for lima on WSL (getWslSSHAddress) -->
