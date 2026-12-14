@@ -39,9 +39,6 @@ for link in /usr/bin/busybox /bin/busybox $(cat /usr/share/busybox/busybox.links
         ln --verbose /usr/bin/busybox-static $link
     fi
 done
-# tini-static has a different name
-ln /usr/sbin/tini-static /usr/sbin/tini
-
 #======================================
 # Enable services
 #--------------------------------------
